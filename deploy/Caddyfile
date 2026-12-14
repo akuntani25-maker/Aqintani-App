@@ -1,4 +1,13 @@
-# SITE_ADDRESS = nama domain (HTTPS otomatis) atau ":80" bila belum punya domain
+# SITE_ADDRESS = nama domain (HTTPS otomatis) atau ":80" (tanpa domain, atau lewat Cloudflare Tunnel)
+{
+	servers {
+		# Permintaan lewat Cloudflare Tunnel datang dari kontainer di jaringan internal;
+		# alamat IP asli pengguna diambil dari header Cloudflare (untuk batas percobaan login).
+		trusted_proxies static private_ranges
+		client_ip_headers CF-Connecting-IP X-Forwarded-For
+	}
+}
+
 {$SITE_ADDRESS} {
 	encode zstd gzip
 
@@ -17,7 +26,9 @@
 	}
 
 	handle /api/* {
-		reverse_proxy backend:8001
+		reverse_proxy backend:8001 {
+			header_up X-Forwarded-For {client_ip}
+		}
 	}
 
 	handle {

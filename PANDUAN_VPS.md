@@ -92,6 +92,11 @@ Setelah beberapa hari dipakai dan cocok:
 
 ---
 
+## Server cadangan (bila VPS mati)
+
+Agar aplikasi tetap jalan saat VPS mati, PC toko bisa dijadikan server cadangan dengan alamat yang
+sama. Lihat **PANDUAN_SERVER_CADANGAN.md**.
+
 ## Pemakaian sehari-hari
 
 | Keperluan | Perintah |

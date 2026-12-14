@@ -32,8 +32,9 @@ services:
   web:
     build: ../frontend
     ports:
-      - "80:80"
-      - "443:443"
+      # mode tunnel: HTTP_BIND=127.0.0.1 (hanya lewat Cloudflare); PC cadangan: 0.0.0.0 (bisa lewat Wi-Fi toko)
+      - "${HTTP_BIND:-0.0.0.0}:80:80"
+      - "${HTTP_BIND:-0.0.0.0}:443:443"
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-:80}
     volumes:
@@ -42,6 +43,21 @@ services:
       - caddy-config:/config
     depends_on:
       - backend
+    restart: unless-stopped
+
+  # Cloudflare Tunnel (aktif bila COMPOSE_PROFILES=tunnel di .env). Lihat PANDUAN_SERVER_CADANGAN.md
+  tunnel:
+    build: ./tunnel
+    profiles: ["tunnel"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      NODE_NAME: ${NODE_NAME:-vps}
+      # VPS mengalah ke PC cadangan; di PC nilai ini dikosongkan
+      YIELD_TO: ${YIELD_TO-pc}
+      TZ: Asia/Makassar
+    depends_on:
+      - web
     restart: unless-stopped
 
 volumes:

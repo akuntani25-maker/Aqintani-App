@@ -77,6 +77,15 @@ async def health_check():
     return {"status": "ok"}
 
 
+@app.get("/api/node")
+async def node_info():
+    """Server mana yang sedang melayani: 'vps' (utama) atau 'pc' (cadangan di toko).
+
+    Dipakai penjaga tunnel supaya hanya satu server yang aktif menerima transaksi.
+    """
+    return {"node": os.environ.get("NODE_NAME", "vps")}
+
+
 @app.get("/api/download/print-server")
 async def download_print_server():
     """Skrip server cetak untuk komputer kasir (dipakai tombol unduh di halaman struk)."""
