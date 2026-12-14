@@ -57,7 +57,7 @@ DOTMATRIX_PRINTER_NAME = None  # Nama printer dot matrix (Epson LX-310), None = 
 app = Flask(__name__)
 # Hanya halaman aplikasi Aqin Tani yang boleh menyuruh mencetak, bukan sembarang situs web.
 # Tambahkan alamat lain lewat variabel lingkungan AQINTANI_ORIGINS (dipisah koma) bila perlu.
-ALLOWED_ORIGINS = [r"^https?://([a-z0-9-]+\.)*aqintani\.online$", r"^https?://localhost(:\d+)?$", r"^https?://127\.0\.0\.1(:\d+)?$"]
+ALLOWED_ORIGINS = [r"^https?://([a-z0-9-]+\.)*aqintani\.(online|tech)$", r"^https?://localhost(:\d+)?$", r"^https?://127\.0\.0\.1(:\d+)?$"]
 ALLOWED_ORIGINS += [o.strip() for o in os.environ.get("AQINTANI_ORIGINS", "").split(",") if o.strip()]
 try:
     # izinkan permintaan "jaringan lokal" dari Chrome (situs https -> localhost)
