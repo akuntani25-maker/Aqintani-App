@@ -92,6 +92,48 @@ Setelah beberapa hari dipakai dan cocok:
 
 ---
 
+## Backup otomatis ke Google Drive
+
+Backup harian juga disalin ke Google Drive, jadi data tetap aman walaupun VPS hilang total.
+
+**Memasang (sekali saja).** Masuk ke VPS dengan perintah khusus ini (bukan ssh biasa):
+
+```
+ssh -L 53682:127.0.0.1:53682 root@IP-VPS
+/opt/aqintani/deploy/update.sh
+/opt/aqintani/deploy/setup-gdrive-backup.sh
+```
+
+Saat muncul alamat `http://127.0.0.1:53682/auth?...`, salin ke browser komputer Anda, login dengan
+akun Google tempat backup disimpan, lalu klik **Izinkan**. Backup hanya mendapat akses ke file yang
+dibuatnya sendiri; file lain di Drive Anda tidak bisa dilihat atau diubah.
+
+**Jadwal & penyimpanan.** Tiap malam jam 02:30 (waktu server):
+- `AqinTani-Backup/harian` di Google Drive: backup 30 hari terakhir;
+- `AqinTani-Backup/bulanan`: backup tanggal 1 tiap bulan, disimpan 400 hari;
+- di VPS sendiri: 14 hari terakhir.
+
+Setiap file berisi data penjualan, hutang-piutang, dan akun karyawan. Pastikan akun Google itu
+memakai verifikasi 2 langkah.
+
+**Memeriksa.** Buka folder `AqinTani-Backup/harian` di Google Drive (harus ada file bertanggal hari
+ini atau kemarin), atau di VPS: `tail -n 20 /var/log/aqintani-backup.log` dan
+`cat /opt/aqintani/deploy/backups/gdrive-status.txt` (OK atau GAGAL beserta alasannya).
+Backup manual kapan saja: `sudo /opt/aqintani/deploy/backup-gdrive.sh`.
+
+**Memulihkan dari Google Drive** (misalnya ke VPS baru, setelah `install.sh`):
+1. Unduh dari folder `AqinTani-Backup/harian` file `db-TANGGAL.archive.gz` dan `foto-TANGGAL.tgz`
+   dengan tanggal yang sama.
+2. Kirim ke VPS dari PowerShell di komputer Anda (dari folder tempat file diunduh):
+   ```
+   scp db-TANGGAL.archive.gz foto-TANGGAL.tgz root@IP-VPS:/opt/aqintani/deploy/backups/
+   ```
+3. Di VPS:
+   ```
+   cd /opt/aqintani/deploy
+   sudo ./restore.sh backups/db-TANGGAL.archive.gz backups/foto-TANGGAL.tgz
+   ```
+
 ## Server cadangan (bila VPS mati)
 
 Agar aplikasi tetap jalan saat VPS mati, PC toko bisa dijadikan server cadangan dengan alamat yang
