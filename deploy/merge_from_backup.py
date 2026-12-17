@@ -8,6 +8,7 @@ Aturan:
 - Data master (gudang, kategori, supplier, barang, kios, kanvaser, kendaraan, petani, pengguna)
   dicocokkan dengan id yang sama, lalu dengan nama (pengguna: email). Bila cocok, data server ini
   yang dipakai (harga, stok, password); kolom yang kosong di sini diisi dari sumber (mis. foto, barcode).
+  Pengecualian: supplier barang memakai supplier dari sumber.
   Bila tidak cocok, data sumber ditambahkan.
 - Stok: barang yang cocok memakai stok server ini; barang baru membawa stoknya dari sumber.
 - Riwayat (transaksi, pesanan, pembelian, pembayaran, log, dll.) dari sumber ditambahkan semua,
@@ -54,6 +55,9 @@ MASTERS = [
 MASTER_NAMES = {m for m, _ in MASTERS}
 STATE = {"warehouse_stock", "vehicle_stock", "partner_prices", "store_settings", "migrations"}
 NEVER_FILL = {"id", "_id", "password", "stock", "current_debt", "created_at", "updated_at"}
+# kolom yang untuk data yang cocok justru memakai nilai SUMBER (bila sumber tidak kosong):
+# supplier barang di server ini hasil impor massal dengan satu supplier, yang benar ada di sumber
+PREFER_SOURCE = {"products": {"supplier_id"}}
 LABEL = {
     "warehouses": "Gudang", "categories": "Kategori", "suppliers": "Supplier", "canvassers": "Kanvaser",
     "vehicles": "Kendaraan", "partner_stores": "Kios mitra", "farmers": "Petani", "products": "Barang",
@@ -148,6 +152,14 @@ def plan():
             P["zero_stock"].append((s, t))
     if diff_price:
         P["notes"].append((f"{len(diff_price)} barang beda harga; dipakai harga server ini", diff_price))
+    sup_name = {d.get("id"): d.get("name") for d in list(DST.suppliers.find()) + list(SRC.suppliers.find())}
+    diff_sup = []
+    for s, t in P["masters"]["products"]["matched"]:
+        new = remap(s.get("supplier_id"))
+        if new and new != t.get("supplier_id"):
+            diff_sup.append(f"{t.get('name')}: {sup_name.get(t.get('supplier_id')) or '(kosong)'} -> {sup_name.get(new, new)}")
+    if diff_sup:
+        P["notes"].append((f"{len(diff_sup)} barang memakai supplier dari sumber", diff_sup))
     for coll, label in (("partner_stores", "kios"), ("farmers", "petani")):
         diff = [f"{t.get('name')}: dipakai Rp{float(t.get('current_debt') or 0):,.0f} (sumber Rp{float(s.get('current_debt') or 0):,.0f})"
                 for s, t in P["masters"][coll]["matched"]
@@ -182,6 +194,9 @@ def apply(P, remap, use_src_stock_for_zero):
         for s, t in P["masters"][name]["matched"]:
             fill = {k: remap(v) for k, v in s.items()
                     if k not in NEVER_FILL and not empty(v) and empty(t.get(k))}
+            for k in PREFER_SOURCE.get(name, ()):
+                if not empty(s.get(k)) and remap(s.get(k)) != t.get(k):
+                    fill[k] = remap(s.get(k))
             if fill:
                 DST[name].update_one({"id": t["id"]}, {"$set": fill})
 

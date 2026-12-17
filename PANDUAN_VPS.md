@@ -145,7 +145,8 @@ sudo /opt/aqintani/deploy/merge-from-backup.sh backups/db-TANGGAL.archive.gz bac
 
 - Barang, supplier, kategori, kios, kanvaser, kendaraan, petani, dan akun yang **sudah ada** di sini
   (nama/email sama) memakai data di sini: harga, stok, dan password tidak berubah. Kolom yang kosong
-  di sini (mis. foto, barcode, telepon) diisi dari backup.
+  di sini (mis. foto, barcode, telepon) diisi dari backup. Pengecualian: **supplier barang** memakai
+  supplier dari backup (bila di backup ada suppliernya).
 - Yang **belum ada** di sini ditambahkan, beserta stoknya.
 - Semua riwayat dari backup (transaksi, pesanan, pembelian, pembayaran, log) ditambahkan.
 - Sebelum mengubah apa pun, alat ini menampilkan laporan dan meminta Anda mengetik `GABUNG`.
