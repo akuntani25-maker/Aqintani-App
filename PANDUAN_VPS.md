@@ -134,6 +134,23 @@ Backup manual kapan saja: `sudo /opt/aqintani/deploy/backup-gdrive.sh`.
    sudo ./restore.sh backups/db-TANGGAL.archive.gz backups/foto-TANGGAL.tgz
    ```
 
+## Menggabungkan data dari server lain (tanpa menghapus data di sini)
+
+Untuk memasukkan data dari backup server lain (mis. VPS Biznet) ke server ini, sementara data yang
+sudah ada di sini tetap utuh:
+
+```
+sudo /opt/aqintani/deploy/merge-from-backup.sh backups/db-TANGGAL.archive.gz backups/foto-TANGGAL.tgz
+```
+
+- Barang, supplier, kategori, kios, kanvaser, kendaraan, petani, dan akun yang **sudah ada** di sini
+  (nama/email sama) memakai data di sini: harga, stok, dan password tidak berubah. Kolom yang kosong
+  di sini (mis. foto, barcode, telepon) diisi dari backup.
+- Yang **belum ada** di sini ditambahkan, beserta stoknya.
+- Semua riwayat dari backup (transaksi, pesanan, pembelian, pembayaran, log) ditambahkan.
+- Sebelum mengubah apa pun, alat ini menampilkan laporan dan meminta Anda mengetik `GABUNG`.
+  Server ini dibackup otomatis lebih dulu. Menjalankannya dua kali tidak menggandakan data.
+
 ## Server cadangan (bila VPS mati)
 
 Agar aplikasi tetap jalan saat VPS mati, PC toko bisa dijadikan server cadangan dengan alamat yang
