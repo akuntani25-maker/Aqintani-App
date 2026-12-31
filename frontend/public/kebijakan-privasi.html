@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebijakan Privasi - Aqin Tani</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f7f7f5; color: #1f2a24; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.1rem; margin: 28px 0 6px; }
+  .muted { color: #5b6660; font-size: .9rem; }
+  @media (prefers-color-scheme: dark) { body { background: #151a17; color: #e6ebe7; } .muted { color: #9aa59f; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kebijakan Privasi</h1>
+  <p class="muted">Aplikasi Aqin Tani dan layanan "Aqin Tani Backup" &middot; berlaku sejak 31 Desember 2026</p>
+
+  <p>Aqin Tani adalah aplikasi internal toko pertanian Aqin Tani untuk pemilik dan karyawan: kasir,
+  stok barang, pesanan kios mitra, serta hutang-piutang. Aplikasi ini tidak dibuka untuk umum.</p>
+
+  <h2>Data yang diolah</h2>
+  <p>Aplikasi menyimpan data operasional toko: barang dan stok, transaksi, data kios mitra, supplier,
+  petani, serta akun karyawan (nama, email, dan password yang disimpan dalam bentuk terenkripsi/hash).
+  Lokasi kios mitra hanya disimpan bila ditandai oleh admin atau kanvaser.</p>
+
+  <h2>Akses ke Google Drive ("Aqin Tani Backup")</h2>
+  <p>Layanan backup meminta izin Google Drive dengan cakupan <code>drive.file</code>, yaitu hanya untuk
+  file yang dibuat sendiri oleh layanan ini. Layanan ini setiap malam mengunggah file backup database
+  dan foto produk ke folder <em>AqinTani-Backup</em> di Google Drive milik pemilik toko, lalu menghapus
+  file backup lama di folder tersebut. Layanan ini <strong>tidak dapat melihat, membaca, atau mengubah
+  file lain</strong> di Google Drive.</p>
+
+  <h2>Penggunaan dan pembagian data</h2>
+  <p>Data hanya dipakai untuk menjalankan toko dan memulihkan data bila terjadi gangguan server. Data
+  tidak dijual, tidak dipakai untuk iklan, dan tidak dibagikan kepada pihak lain, kecuali penyedia
+  server dan Google Drive yang menyimpan data atas nama toko.</p>
+
+  <h2>Penyimpanan dan keamanan</h2>
+  <p>Data disimpan di server milik toko dan dikirim melalui koneksi terenkripsi (HTTPS). Backup di
+  Google Drive disimpan 30 hari (harian) dan 400 hari (bulanan), lalu dihapus otomatis.</p>
+
+  <h2>Mencabut izin</h2>
+  <p>Pemilik akun Google dapat mencabut izin layanan backup kapan saja melalui
+  <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+
+  <h2>Kontak</h2>
+  <p>Pertanyaan tentang kebijakan ini dapat disampaikan kepada pemilik toko Aqin Tani melalui email
+  dukungan yang tercantum pada layar izin Google.</p>
+</main>
+</body>
+</html>
