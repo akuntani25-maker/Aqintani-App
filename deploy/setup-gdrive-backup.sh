@@ -23,8 +23,20 @@ echo "=== Backup otomatis ke Google Drive ==="
 # 1. rclone (alat resmi untuk menyalin file ke Google Drive)
 if ! command -v rclone >/dev/null; then
   echo "Memasang rclone..."
-  apt-get update -qq && apt-get install -y -qq unzip curl >/dev/null
-  curl -fsSL https://rclone.org/install.sh | bash >/dev/null
+  # paket .deb resmi langsung dari rclone.org: tidak bergantung pada mirror apt penyedia VPS
+  arch="$(dpkg --print-architecture 2>/dev/null || echo amd64)"
+  deb="$(mktemp --suffix=.deb)"
+  if { curl -fsSL -o "$deb" "https://downloads.rclone.org/rclone-current-linux-${arch}.deb" ||
+       curl -fsSL -o "$deb" "https://github.com/rclone/rclone/releases/download/v1.69.3/rclone-v1.69.3-linux-${arch}.deb"; } &&
+     dpkg -i "$deb" >/dev/null; then
+    :
+  else
+    echo "Unduhan langsung gagal, mencoba lewat apt..."
+    apt-get update -qq && apt-get install -y -qq unzip curl >/dev/null
+    curl -fsSL https://rclone.org/install.sh | bash >/dev/null
+  fi
+  rm -f "$deb"
+  command -v rclone >/dev/null || { echo "rclone gagal dipasang. Periksa koneksi internet VPS."; exit 1; }
 fi
 echo "rclone: $(rclone version | head -1)"
 
