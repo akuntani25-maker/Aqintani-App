@@ -42,21 +42,42 @@ echo "rclone: $(rclone version | head -1)"
 
 # 2. sambungkan ke Google Drive (login Google di browser komputer Anda)
 if rclone --config "$CONF" listremotes 2>/dev/null | grep -qx "$REMOTE:"; then
-  echo "Google Drive sudah tersambung sebelumnya."
-else
+  if rclone --config "$CONF" lsd "$REMOTE:" >/dev/null 2>&1; then
+    echo "Google Drive sudah tersambung sebelumnya."
+  else
+    echo "Sambungan Google Drive sebelumnya belum selesai/tidak berlaku; dibuat ulang."
+    rclone --config "$CONF" config delete "$REMOTE"
+  fi
+fi
+if ! rclone --config "$CONF" listremotes 2>/dev/null | grep -qx "$REMOTE:"; then
+  cat <<'TXT'
+
+Masukkan Client ID dan Client secret dari aplikasi Google milik Anda sendiri
+(Google Cloud Console -> Google Auth Platform -> Clients, jenis "Desktop app").
+Lihat PANDUAN_VPS.md bagian "Membuat aplikasi Google sendiri".
+
+TXT
+  read -r -p "Client ID (diakhiri .apps.googleusercontent.com): " CID </dev/tty
+  CID="$(printf '%s' "$CID" | tr -d '[:space:]')"
+  case "$CID" in *.apps.googleusercontent.com) ;; *) echo "Client ID tidak valid."; exit 1;; esac
+  read -r -s -p "Client secret (tulisan tidak tampil): " CSEC </dev/tty; echo
+  CSEC="$(printf '%s' "$CSEC" | tr -d '[:space:]')"
+  [ -n "$CSEC" ] || { echo "Client secret kosong."; exit 1; }
   cat <<'TXT'
 
 Sebentar lagi muncul alamat yang diawali  http://127.0.0.1:53682/auth
   1. Salin alamat itu (blok lalu klik kanan), buka di browser komputer Anda.
   2. Login dengan akun Google tempat backup akan disimpan, lalu klik Izinkan/Allow.
+     Bila muncul "Google belum memverifikasi aplikasi ini", klik Lanjutan -> Buka (aplikasi Anda sendiri).
   3. Setelah browser menampilkan "Success!", kembali ke jendela ini.
 Bila browser menampilkan "tidak dapat dijangkau", berarti Anda masuk ke VPS dengan ssh biasa:
-tekan Ctrl+C, keluar (exit), lalu masuk lagi dengan:  ssh -L 53682:127.0.0.1:53682 root@IP-VPS
+tekan Ctrl+C, keluar (exit), lalu masuk lagi dengan:  ssh -L 53682:127.0.0.1:53682 ...
 
 TXT
   read -r -p "Tekan Enter untuk mulai..." _ </dev/tty
   mkdir -p "$(dirname "$CONF")"
-  rclone --config "$CONF" config create "$REMOTE" drive scope=drive.file </dev/tty
+  rclone --config "$CONF" config create "$REMOTE" drive scope=drive.file \
+    client_id="$CID" client_secret="$CSEC" </dev/tty
   chmod 600 "$CONF"
 fi
 

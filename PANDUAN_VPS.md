@@ -108,6 +108,21 @@ Saat muncul alamat `http://127.0.0.1:53682/auth?...`, salin ke browser komputer 
 akun Google tempat backup disimpan, lalu klik **Izinkan**. Backup hanya mendapat akses ke file yang
 dibuatnya sendiri; file lain di Drive Anda tidak bisa dilihat atau diubah.
 
+**Membuat aplikasi Google sendiri (wajib, sekali saja).** Aplikasi Google bawaan rclone sering penuh
+dan sedang dihentikan Google, jadi backup memakai aplikasi Google milik Anda sendiri (gratis):
+
+1. Buka **console.cloud.google.com**, login dengan akun Google tempat backup disimpan, buat
+   **project baru** (mis. `aqintani-backup-2026`).
+2. **APIs & Services → Library** → cari **Google Drive API** → **Enable**.
+3. Buka **Google Auth Platform** (menu "OAuth consent screen") → **Get started**: nama aplikasi
+   `Aqin Tani Backup`, email dukungan = email Anda, **Audience: External**, isi email kontak, setujui.
+4. **Data access → Add or remove scopes** → di "Manually add scopes" tempel
+   `https://www.googleapis.com/auth/drive.file` → **Add to table → Update → Save**.
+5. **Audience → Publish app → Confirm** (status menjadi *In production*). Jangan dibiarkan *Testing*:
+   pada mode Testing izin login berakhir setelah 7 hari dan backup otomatis akan gagal.
+6. **Clients → Create client** → jenis **Desktop app** → nama bebas → **Create**. Catat **Client ID**
+   dan **Client secret** (rahasia, jangan dibagikan). Keduanya ditanyakan oleh `setup-gdrive-backup.sh`.
+
 **Jadwal & penyimpanan.** Tiap malam jam 02:30 (waktu server):
 - `AqinTani-Backup/harian` di Google Drive: backup 30 hari terakhir;
 - `AqinTani-Backup/bulanan`: backup tanggal 1 tiap bulan, disimpan 400 hari;
