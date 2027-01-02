@@ -91,7 +91,7 @@ export const Dashboard = () => {
       </div>
 
       {/* Total Assets - TOP */}
-      <Card className="p-4 md:p-6 bg-gradient-to-r from-slate-900 to-slate-800 text-white" data-testid="total-assets-card">
+      <Card className="p-4 md:p-6 bg-gradient-to-r from-slate-900 to-slate-800 dark:from-[hsl(152_32%_15%)] dark:to-[hsl(160_12%_11%)] dark:border-[hsl(152_25%_22%)] text-white" data-testid="total-assets-card">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-[10px] md:text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">Nilai Aset Bersih</p>

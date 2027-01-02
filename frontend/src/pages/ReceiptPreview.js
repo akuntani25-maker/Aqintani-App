@@ -156,7 +156,7 @@ export const ReceiptPreview = () => {
       </div>
 
       <div className="max-w-md mx-auto p-4 sm:p-6">
-        <div className="bg-white rounded-xl shadow-lg p-5 sm:p-6 text-sm" style={{fontFamily: "'Courier New', monospace"}} data-testid="receipt-content">
+        <div className="aq-paper bg-white rounded-xl shadow-lg p-5 sm:p-6 text-sm" style={{fontFamily: "'Courier New', monospace"}} data-testid="receipt-content">
           <div className="text-center mb-3 pb-3 border-b border-gray-300">
             <h1 className="text-lg font-bold">{storeSettings?.store_name || 'UD. AQIN TANI'}</h1>
             <p className="text-xs text-gray-600">{storeSettings?.address || ''}</p>
